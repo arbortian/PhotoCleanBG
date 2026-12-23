@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoCleanBG 照片去杂 — 离线去除背景路人和杂物</title>
+  <meta id="meta-desc" name="description" content="PhotoCleanBG 照片去杂是免费的本机离线修图工具。去除背景路人和杂物，再做高光保护提亮。照片不上云。macOS 通用安装包，已完成 Apple 公证。" />
+  <link rel="canonical" href="https://arbortian.github.io/PhotoCleanBG/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://arbortian.github.io/PhotoCleanBG/?lang=zh" />
+  <link rel="alternate" hreflang="en" href="https://arbortian.github.io/PhotoCleanBG/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://arbortian.github.io/PhotoCleanBG/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://arbortian.github.io/PhotoCleanBG/" />
+  <meta id="og-title" property="og:title" content="PhotoCleanBG 照片去杂 — 离线去除背景路人和杂物" />
+  <meta id="og-desc" property="og:description" content="本机离线去除背景路人和杂物，并做高光保护提亮。照片不上云。" />
+  <meta property="og:image" content="https://arbortian.github.io/PhotoCleanBG/screenshots/iphone-home.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twitter-title" name="twitter:title" content="PhotoCleanBG 照片去杂 — 离线去除背景路人和杂物" />
+  <meta id="twitter-desc" name="twitter:description" content="本机离线去除背景路人和杂物，并做高光保护提亮。照片不上云。" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PhotoCleanBG",
+    "alternateName": "照片去杂",
+    "operatingSystem": "macOS 13+",
+    "applicationCategory": "MultimediaApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Offline photo cleaner that removes background passersby and clutter, then brightens photos on device.",
+    "url": "https://arbortian.github.io/PhotoCleanBG/",
+    "downloadUrl": "https://github.com/arbortian/PhotoCleanBG/releases/download/v1.0.0/PhotoCleanBG-1.0.0-Universal.dmg",
+    "softwareVersion": "1.0.0",
+    "inLanguage": ["zh-CN", "en"]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --bg-card: rgba(255, 255, 255, 0.035);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --blue: #4f8cff;
+      --blue-strong: #3b6fe0;
+      --blue-soft: rgba(79, 140, 255, 0.16);
+      --green: #34c759;
+      --radius: 18px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 520px at 50% -120px, rgba(79, 140, 255, 0.22), transparent 65%),
+        radial-gradient(600px 400px at 88% 18%, rgba(52, 199, 89, 0.08), transparent 60%),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(11, 11, 13, 0.74);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .lang-btn.active {
+      background: var(--blue-soft);
+      color: #d6e4ff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 650;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-lg { padding: 14px 26px; font-size: 16px; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6ea0ff 0%, #3b6fe0 100%);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(59, 111, 224, 0.32);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .hero { padding: 78px 0 36px; text-align: center; }
+
+    .hero-icon {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      margin: 0 auto 20px;
+      display: block;
+      box-shadow: 0 18px 40px rgba(59, 111, 224, 0.28);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #c9dbff;
+      background: var(--blue-soft);
+      border: 1px solid rgba(79, 140, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 860px;
+      margin: 0 auto 18px;
+    }
+
+    .text-blue {
+      background: linear-gradient(120deg, #d6e4ff 0%, #6ea0ff 55%, #3b6fe0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-cta, .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-meta {
+      margin: 18px 0 42px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .hero-shot-wrap {
+      position: relative;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .hero-shot-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -18px 20px 24px;
+      background: radial-gradient(ellipse at center, rgba(79, 140, 255, 0.28), transparent 70%);
+      filter: blur(36px);
+      z-index: -1;
+    }
+
+    .hero-shot {
+      width: 100%;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
+      display: block;
+    }
+
+    section { padding: 78px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 42px;
+    }
+
+    .section-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9dbbff;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3vw, 34px);
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p { color: var(--text-muted); }
+
+    .grid-3, .steps, .trust-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .trust-grid { grid-template-columns: repeat(4, 1fr); margin-top: 22px; }
+
+    .card, .step, .trust-item, details, .install {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h3, .step h3 { font-size: 17px; margin: 8px 0; }
+    .card p, .step p, .trust-item span, details p, .install p, .install li {
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .num { color: #9dbbff; font-weight: 700; font-size: 13px; }
+
+    .trust-item strong { display: block; margin-bottom: 6px; }
+
+    .sha-bar {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 12.5px;
+    }
+
+    .sha-bar code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+      color: #d4d4d8;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .install ol { padding-left: 20px; margin-top: 10px; }
+    .install li { margin: 6px 0; }
+
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    summary { cursor: pointer; font-weight: 650; }
+    details p { margin-top: 10px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links { display: flex; gap: 16px; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .grid-3, .steps, .trust-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top"><img src="icon.png" alt="" /> PhotoCleanBG</a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav_features">功能</a>
+        <a href="#how" data-i18n="nav_how">怎么用</a>
+        <a href="#install" data-i18n="nav_install">安装</a>
+        <a href="#trust" data-i18n="nav_trust">隐私</a>
+        <a href="#faq" data-i18n="nav_faq">常见问题</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle">
+          <button class="lang-btn" id="btn-zh" type="button">中文</button>
+          <button class="lang-btn" id="btn-en" type="button">EN</button>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/arbortian/PhotoCleanBG/releases/download/v1.0.0/PhotoCleanBG-1.0.0-Universal.dmg" data-i18n="nav_download">免费下载</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <img class="hero-icon" src="icon.png" alt="PhotoCleanBG" />
+        <div class="pill"><span class="pill-dot"></span> <span data-i18n="hero_pill">v1.0.0 · macOS 通用版 · Apple 公证 · 完全离线</span></div>
+        <h1 data-i18n-html="hero_title">去掉背景路人和杂物，<br /><span class="text-blue">主体还是原来那么清楚</span></h1>
+        <p class="hero-sub" data-i18n="hero_sub">PhotoCleanBG（照片去杂）在你的电脑上完成识别和修复。不用上传照片，不用装 Python，也不用另外下载模型。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/arbortian/PhotoCleanBG/releases/download/v1.0.0/PhotoCleanBG-1.0.0-Universal.dmg" data-i18n="hero_dl">下载 macOS 安装包</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/arbortian/PhotoCleanBG/releases" data-i18n="hero_notes">查看版本说明</a>
+        </div>
+        <div class="hero-meta">
+          <span data-i18n="meta_os">macOS 13 或更新</span>
+          <span>·</span>
+          <span data-i18n="meta_arch">Apple Silicon 和 Intel</span>
+          <span>·</span>
+          <span data-i18n="meta_notary">Developer ID 签名，已公证</span>
+          <span>·</span>
+          <span data-i18n="meta_ios">iPhone 版将通过 App Store 提供</span>
+        </div>
+        <div class="hero-shot-wrap">
+          <img class="hero-shot" src="screenshots/iphone-home.png" alt="照片去杂 iPhone 首页" />
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="feat_kicker">功能</div>
+          <h2 data-i18n="feat_title">去路人、去杂物，再把照片提亮</h2>
+          <p data-i18n="feat_sub">只重绘你要去掉的区域。没涂到的地方，包括人脸和原图分辨率，都保持原样。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><h3 data-i18n="f1_t">智能识别背景路人</h3><p data-i18n="f1_p">用本机视觉模型找出画面里的人，并区分前景主体和背景路人。你可以点选保留或消除。</p></article>
+          <article class="card"><h3 data-i18n="f2_t">涂抹后一键消除</h3><p data-i18n="f2_p">用画笔标出要去掉的人或杂物，再执行消除。内置离线修复模型，大约几秒完成一张。</p></article>
+          <article class="card"><h3 data-i18n="f3_t">先裁剪再处理</h3><p data-i18n="f3_p">先框出要保留的画面，再去背景。构图更干净，修复范围也更集中。</p></article>
+          <article class="card"><h3 data-i18n="f4_t">高光保护提亮</h3><p data-i18n="f4_p">提亮暗部和人脸时压住高光，避免过曝。还有去灰、清晰度和自然饱和度可调。</p></article>
+          <article class="card"><h3 data-i18n="f5_t">不覆盖原图</h3><p data-i18n="f5_p">导出为新文件，默认保留拍摄信息。原来的照片还在。</p></article>
+          <article class="card"><h3 data-i18n="f6_t">完全离线</h3><p data-i18n="f6_p">识别、修复和提亮都在本机完成。照片不会发到服务器。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="how_kicker">用法</div>
+          <h2 data-i18n="how_title">四步完成</h2>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="num">01</div><h3 data-i18n="s1_t">打开照片</h3><p data-i18n="s1_p">导入 JPG、PNG、HEIC 等常见格式。</p></article>
+          <article class="step"><div class="num">02</div><h3 data-i18n="s2_t">标出要去掉的内容</h3><p data-i18n="s2_p">智能识人，或用画笔自己涂。</p></article>
+          <article class="step"><div class="num">03</div><h3 data-i18n="s3_t">执行消除</h3><p data-i18n="s3_p">只修复涂抹区域，然后对比原图。</p></article>
+          <article class="step"><div class="num">04</div><h3 data-i18n="s4_t">另存新图</h3><p data-i18n="s4_p">需要的话再提亮，然后导出。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="install_kicker">安装</div>
+          <h2 data-i18n="install_title">下载后拖进应用程序即可</h2>
+        </div>
+        <div class="install">
+          <p data-i18n="install_lead">macOS 版是通用安装包，Apple Silicon 和 Intel 都能用。</p>
+          <ol>
+            <li data-i18n="install_1">下载 PhotoCleanBG-1.0.0-Universal.dmg。</li>
+            <li data-i18n="install_2">打开安装包，把 PhotoClean.app 拖到「应用程序」。</li>
+            <li data-i18n="install_3">打开「照片去杂」。应用显示名是照片去杂。</li>
+          </ol>
+          <p style="margin-top: 12px;" data-i18n="install_ios">iPhone 版将通过 App Store 安装。请不要从不明来源安装 iPhone 安装包。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="trust_kicker">隐私</div>
+          <h2 data-i18n="trust_title">照片留在你的电脑上</h2>
+          <p data-i18n="trust_sub">这个工具处理的是你自己的照片，所以默认在本机完成。</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item"><strong data-i18n="t1_t">本机处理</strong><span data-i18n="t1_p">识别和修复都不上传照片。</span></div>
+          <div class="trust-item"><strong data-i18n="t2_t">Apple 公证</strong><span data-i18n="t2_p">安装包已签名，并通过苹果公证。</span></div>
+          <div class="trust-item"><strong data-i18n="t3_t">不覆盖原图</strong><span data-i18n="t3_p">处理结果另存，原文件保留。</span></div>
+          <div class="trust-item"><strong data-i18n="t4_t">免费使用</strong><span data-i18n="t4_p">macOS 版可直接下载安装。</span></div>
+        </div>
+        <div class="sha-bar">
+          <div><strong style="color: #9dbbff; margin-right: 8px;">v1.0.0 DMG SHA-256</strong> <code id="sha-value">8e01479fbc4a01b2a7e576d58ad6813f855f068a52b34bbaaaf2083632b3397b</code></div>
+          <button class="copy-btn" type="button" onclick="copySHA(this)" data-i18n="copy_sha">复制校验码</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">FAQ</div>
+          <h2 data-i18n="faq_title">常见问题</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary data-i18n="q1">照片会上传吗？</summary>
+            <p data-i18n="a1">不会。去路人、修复和提亮都在本机完成。</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">Intel Mac 能用吗？</summary>
+            <p data-i18n="a2">能。安装包同时支持 Apple Silicon 和 Intel，系统需要 macOS 13 或更新。</p>
+          </details>
+          <details>
+            <summary data-i18n="q3">会改掉原照片吗？</summary>
+            <p data-i18n="a3">不会。导出的是新文件，原图还在。</p>
+          </details>
+          <details>
+            <summary data-i18n="q4">iPhone 版在哪里下载？</summary>
+            <p data-i18n="a4">iPhone 版将通过 App Store 提供。上架后，这个页面会放上商店链接。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 PhotoCleanBG</div>
+      <div class="footer-links">
+        <a href="https://github.com/arbortian/PhotoCleanBG">GitHub</a>
+        <a href="https://github.com/arbortian/PhotoCleanBG/releases">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      zh: {
+        _title: "PhotoCleanBG 照片去杂 — 离线去除背景路人和杂物",
+        _desc: "PhotoCleanBG 照片去杂是免费的本机离线修图工具。去除背景路人和杂物，再做高光保护提亮。照片不上云。",
+        _og_desc: "本机离线去除背景路人和杂物，并做高光保护提亮。照片不上云。",
+        nav_features: "功能", nav_how: "怎么用", nav_install: "安装", nav_trust: "隐私", nav_faq: "常见问题", nav_download: "免费下载",
+        hero_pill: "v1.0.0 · macOS 通用版 · Apple 公证 · 完全离线",
+        hero_title: "去掉背景路人和杂物，<br /><span class=\"text-blue\">主体还是原来那么清楚</span>",
+        hero_sub: "PhotoCleanBG（照片去杂）在你的电脑上完成识别和修复。不用上传照片，不用装 Python，也不用另外下载模型。",
+        hero_dl: "下载 macOS 安装包", hero_notes: "查看版本说明",
+        meta_os: "macOS 13 或更新", meta_arch: "Apple Silicon 和 Intel", meta_notary: "Developer ID 签名，已公证", meta_ios: "iPhone 版将通过 App Store 提供",
+        feat_kicker: "功能", feat_title: "去路人、去杂物，再把照片提亮", feat_sub: "只重绘你要去掉的区域。没涂到的地方，包括人脸和原图分辨率，都保持原样。",
+        f1_t: "智能识别背景路人", f1_p: "用本机视觉模型找出画面里的人，并区分前景主体和背景路人。你可以点选保留或消除。",
+        f2_t: "涂抹后一键消除", f2_p: "用画笔标出要去掉的人或杂物，再执行消除。内置离线修复模型，大约几秒完成一张。",
+        f3_t: "先裁剪再处理", f3_p: "先框出要保留的画面，再去背景。构图更干净，修复范围也更集中。",
+        f4_t: "高光保护提亮", f4_p: "提亮暗部和人脸时压住高光，避免过曝。还有去灰、清晰度和自然饱和度可调。",
+        f5_t: "不覆盖原图", f5_p: "导出为新文件，默认保留拍摄信息。原来的照片还在。",
+        f6_t: "完全离线", f6_p: "识别、修复和提亮都在本机完成。照片不会发到服务器。",
+        how_kicker: "用法", how_title: "四步完成",
+        s1_t: "打开照片", s1_p: "导入 JPG、PNG、HEIC 等常见格式。",
+        s2_t: "标出要去掉的内容", s2_p: "智能识人，或用画笔自己涂。",
+        s3_t: "执行消除", s3_p: "只修复涂抹区域，然后对比原图。",
+        s4_t: "另存新图", s4_p: "需要的话再提亮，然后导出。",
+        install_kicker: "安装", install_title: "下载后拖进应用程序即可",
+        install_lead: "macOS 版是通用安装包，Apple Silicon 和 Intel 都能用。",
+        install_1: "下载 PhotoCleanBG-1.0.0-Universal.dmg。",
+        install_2: "打开安装包，把 PhotoClean.app 拖到「应用程序」。",
+        install_3: "打开「照片去杂」。应用显示名是照片去杂。",
+        install_ios: "iPhone 版将通过 App Store 安装。请不要从不明来源安装 iPhone 安装包。",
+        trust_kicker: "隐私", trust_title: "照片留在你的电脑上", trust_sub: "这个工具处理的是你自己的照片，所以默认在本机完成。",
+        t1_t: "本机处理", t1_p: "识别和修复都不上传照片。",
+        t2_t: "Apple 公证", t2_p: "安装包已签名，并通过苹果公证。",
+        t3_t: "不覆盖原图", t3_p: "处理结果另存，原文件保留。",
+        t4_t: "免费使用", t4_p: "macOS 版可直接下载安装。",
+        copy_sha: "复制校验码", copied_sha: "已复制",
+        faq_title: "常见问题",
+        q1: "照片会上传吗？", a1: "不会。去路人、修复和提亮都在本机完成。",
+        q2: "Intel Mac 能用吗？", a2: "能。安装包同时支持 Apple Silicon 和 Intel，系统需要 macOS 13 或更新。",
+        q3: "会改掉原照片吗？", a3: "不会。导出的是新文件，原图还在。",
+        q4: "iPhone 版在哪里下载？", a4: "iPhone 版将通过 App Store 提供。上架后，这个页面会放上商店链接。"
+      },
+      en: {
+        _title: "PhotoCleanBG — Offline removal of background people and clutter",
+        _desc: "PhotoCleanBG is a free on-device photo cleaner. Remove background passersby and clutter, then brighten the photo. Nothing is uploaded.",
+        _og_desc: "Remove background passersby and clutter on device, then brighten the photo. Nothing is uploaded.",
+        nav_features: "Features", nav_how: "How it works", nav_install: "Install", nav_trust: "Privacy", nav_faq: "FAQ", nav_download: "Free Download",
+        hero_pill: "v1.0.0 · Universal macOS · Apple Notarized · Fully offline",
+        hero_title: "Remove background people and clutter,<br /><span class=\"text-blue\">and keep the subject sharp</span>",
+        hero_sub: "PhotoCleanBG finds and repairs the photo on your Mac. No upload, no Python, and no extra model download.",
+        hero_dl: "Download for macOS", hero_notes: "Release notes",
+        meta_os: "macOS 13 or later", meta_arch: "Apple Silicon and Intel", meta_notary: "Developer ID signed and notarized", meta_ios: "iPhone version will come to the App Store",
+        feat_kicker: "Features", feat_title: "Clean the background, then brighten the photo", feat_sub: "Only the marked area is redrawn. Faces and original resolution outside that area stay intact.",
+        f1_t: "Find background people", f1_p: "On-device vision finds people and separates the subject from passersby. Tap to keep or remove.",
+        f2_t: "Brush and erase", f2_p: "Mark the person or object, then erase it. The offline model usually finishes in a few seconds.",
+        f3_t: "Crop first", f3_p: "Frame the part you want to keep, then clean the background.",
+        f4_t: "Highlight-safe brightening", f4_p: "Lift shadows and faces without blowing out highlights. Clarity and vibrance are adjustable.",
+        f5_t: "Keep the original", f5_p: "Export a new file and keep shooting metadata. The original photo stays.",
+        f6_t: "Fully offline", f6_p: "Detection, repair, and enhancement all run on your Mac.",
+        how_kicker: "How it works", how_title: "Four steps",
+        s1_t: "Open a photo", s1_p: "Import JPG, PNG, HEIC, and other common formats.",
+        s2_t: "Mark what to remove", s2_p: "Use auto detection, or paint with the brush.",
+        s3_t: "Erase", s3_p: "Only the marked area is repaired. Compare with the original.",
+        s4_t: "Save a new photo", s4_p: "Brighten if you want, then export.",
+        install_kicker: "Install", install_title: "Download, then drag it into Applications",
+        install_lead: "The macOS build is universal and runs on Apple Silicon and Intel.",
+        install_1: "Download PhotoCleanBG-1.0.0-Universal.dmg.",
+        install_2: "Open the disk image and drag PhotoClean.app into Applications.",
+        install_3: "Open the app. Its display name is 照片去杂.",
+        install_ios: "The iPhone version will be installed from the App Store. Do not install iPhone packages from unknown sources.",
+        trust_kicker: "Privacy", trust_title: "Your photos stay on your Mac", trust_sub: "This tool works on your own photos, so processing stays local.",
+        t1_t: "On device", t1_p: "Photos are not uploaded for detection or repair.",
+        t2_t: "Apple notarized", t2_p: "The installer is signed and notarized by Apple.",
+        t3_t: "Original kept", t3_p: "Results are saved as a new file.",
+        t4_t: "Free", t4_p: "The macOS app can be downloaded directly.",
+        copy_sha: "Copy SHA-256", copied_sha: "Copied",
+        faq_title: "Frequently asked questions",
+        q1: "Are photos uploaded?", a1: "No. Removal, repair, and brightening all run locally.",
+        q2: "Does it work on Intel Macs?", a2: "Yes. The installer supports Apple Silicon and Intel, on macOS 13 or later.",
+        q3: "Will it overwrite my original photo?", a3: "No. Export creates a new file.",
+        q4: "Where is the iPhone app?", a4: "The iPhone version will be offered on the App Store. The store link will be added here after release."
+      }
+    };
+
+    let currentLang = "zh";
+
+    function detectInitialLang() {
+      const urlLang = new URLSearchParams(location.search).get("lang");
+      if (urlLang === "zh" || urlLang === "en") return urlLang;
+      const saved = localStorage.getItem("photocleanbg_lang");
+      if (saved === "zh" || saved === "en") return saved;
+      return (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("photocleanbg_lang", lang);
+      const dict = i18n[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.title = dict._title;
+      document.getElementById("meta-desc").setAttribute("content", dict._desc);
+      document.getElementById("og-title").setAttribute("content", dict._title);
+      document.getElementById("og-desc").setAttribute("content", dict._og_desc);
+      document.getElementById("twitter-title").setAttribute("content", dict._title);
+      document.getElementById("twitter-desc").setAttribute("content", dict._og_desc);
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    }
+
+    function copySHA(btn) {
+      navigator.clipboard.writeText(document.getElementById("sha-value").textContent.trim()).then(() => {
+        btn.textContent = i18n[currentLang].copied_sha;
+        setTimeout(() => { btn.textContent = i18n[currentLang].copy_sha; }, 1400);
+      });
+    }
+
+    document.getElementById("btn-zh").addEventListener("click", () => setLang("zh"));
+    document.getElementById("btn-en").addEventListener("click", () => setLang("en"));
+    setLang(detectInitialLang());
+  </script>
+</body>
+</html>
