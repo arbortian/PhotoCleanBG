@@ -605,6 +605,29 @@
       </div>
     </section>
 
+    <section id="safety">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="safety_kicker">内容安全与使用规范</div>
+          <h2 data-i18n="safety_title">严格端侧安全防护与零滥用承诺</h2>
+          <p data-i18n="safety_sub">ShotErase 仅用于合法、健康的日常照片去杂（去除背景路人、锥桶、杂物与瑕疵）。所有内容安全检测 100% 在设备本地实时运行，绝不上传用户照片。</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item"><strong data-i18n="sf1_t">禁止用途（零容忍）</strong><span data-i18n="sf1_p">严禁用于生成或处理未经同意的私密/裸露影像（NCII）、衣物移除/性化编辑、涉未成年人不当内容、骚扰诽谤、暴力威胁或侵害他人肖像权/版权的内容。</span></div>
+          <div class="trust-item"><strong data-i18n="sf2_t">四层端侧实时拦截</strong><span data-i18n="sf2_p">iOS 版内置导入前图像筛查（Apple SensitiveContentAnalysis + 端侧裸露检测）、生成前真人躯干局部涂抹防护、生成后结果隔离复检，以及文字叠加合规过滤。</span></div>
+          <div class="trust-item"><strong data-i18n="sf3_t">单机隔离 · 无社交传播</strong><span data-i18n="sf3_p">应用不包含账号系统、公开动态、模板商城或用户间分享流，所有编辑成果仅保留在用户本机相册，不存在其他用户浏览或传播风险。</span></div>
+          <div class="trust-item"><strong data-i18n="sf4_t">安全举报与 24–48 小时响应</strong><span data-i18n="sf4_p">用户可随时通过应用内编辑器或「设置 → 报告内容安全问题」提交报告（自动生成工单编号，零照片上传），也可直接联系开发者安全支持团队。</span></div>
+        </div>
+        <div class="install" style="margin-top: 20px;">
+          <p data-i18n="safety_contact_body">内容安全反馈与合规联系：发送邮件至 arbo_tian@me.com 或前往 GitHub Issues 提交工单。我们承诺在 24–48 小时内响应安全报告，并将验证后的绕过案例纳入下一版本端侧安全规则。</p>
+          <p style="margin-top: 10px; display: flex; gap: 18px; flex-wrap: wrap;">
+            <a class="text-blue" href="mailto:arbo_tian@me.com?subject=ShotErase%20Safety%20%26%20Compliance">arbo_tian@me.com</a>
+            <a class="text-blue" href="https://github.com/arbortian/PhotoCleanBG/issues" data-i18n="privacy_contact">技术支持与反馈：github.com/arbortian/PhotoCleanBG/issues</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="container">
         <div class="section-head">
@@ -638,6 +661,8 @@
       <div>© 2026 ShotErase · PhotoCleanBG</div>
       <div class="footer-links">
         <a href="#privacy" data-i18n="nav_trust">隐私政策</a>
+        <a href="#safety" data-i18n="nav_safety">安全规范</a>
+        <a href="mailto:arbo_tian@me.com">arbo_tian@me.com</a>
         <a href="https://github.com/arbortian/PhotoCleanBG">GitHub</a>
         <a href="https://github.com/arbortian/PhotoCleanBG/issues" data-i18n="footer_support">技术支持</a>
         <a href="https://github.com/arbortian/PhotoCleanBG/releases">Releases</a>
@@ -651,7 +676,7 @@
         _title: "ShotErase 照片去杂 — 离线去除路人与杂物 · iPhone & macOS",
         _desc: "ShotErase（照片去杂）是免费的本机离线修图工具。手指涂抹即可消除路人与杂物，支持工作区批量管理、画质增强、裁切与文字，原画质无水印另存 _Shot 副本。",
         _og_desc: "100% 本机离线涂抹去路人杂物，无水印无订阅，原图不覆盖。iPhone 版已提交 App Store 审核中。",
-        nav_showcase: "效果演示", nav_features: "功能", nav_how: "怎么用", nav_install: "下载与安装", nav_trust: "隐私政策", nav_faq: "常见问题", nav_download: "获取应用", footer_support: "技术支持",
+        nav_showcase: "效果演示", nav_features: "功能", nav_how: "怎么用", nav_install: "下载与安装", nav_trust: "隐私政策", nav_safety: "安全规范", nav_faq: "常见问题", nav_download: "获取应用", footer_support: "技术支持",
         hero_pill: "100% 本地离线 · 无水印 · 无订阅",
         hero_ios_pill: "iPhone v1.0.0 · App Store 审核中",
         hero_title: "一涂消除路人杂物，<br /><span class=\"text-blue\">原图画质与安全一样不少</span>",
@@ -675,7 +700,7 @@
         s4_t: "增强并保存 _Shot", s4_p: "按需使用画质增强、裁切或加文字，无水印保存为 _Shot 新副本。",
         install_kicker: "下载与安装", install_title: "iPhone & macOS 获取方式",
         ios_status_badge: "App Store 审核中", ios_box_title: "iPhone 版（ShotErase / 照片去杂）",
-        install_ios: "iOS v1.0.0（Build 20261227）已提交苹果 App Store，目前正在审核中（支持 iOS 17+，包含简/繁中文、英文、日文、韩文）。审核通过后将在此处补充 App Store 直达下载链接。",
+        install_ios: "iOS v1.0.0（Build 20261229）已提交苹果 App Store，目前正在审核中（支持 iOS 17+，内置端侧内容安全防护，支持简/繁中文、英文、日文、韩文）。审核通过后将在此处补充 App Store 直达下载链接。",
         mac_status_badge: "已公证可下载", mac_box_title: "macOS 版 v2.0.0（ShotErase / PhotoCleanBG Universal）",
         install_lead: "macOS v2.0.0 全新深色暗房工作台，支持千图大文件夹秒级索引与后台缩略图管线，Apple Silicon 和 Intel 通用（macOS 14+）。",
         install_1: "下载 PhotoCleanBG-2.0.0-Universal.dmg。",
@@ -688,6 +713,18 @@
         t4_t: "自愿打赏与支持", t4_p: "iOS 版自愿咖啡打赏通过 Apple 应用内购买处理，应用不获取或存储支付信息。",
         privacy_detail: "隐私声明详情：ShotErase（照片去杂）仅在设备本地保存工作台缩略图、未保存草稿缓存及本地偏好计数（如语言、触感开关、累计保存计数），卸载应用即可清除。如有任何问题或反馈，可通过 GitHub Issues 联系我们。",
         privacy_contact: "技术支持与反馈：github.com/arbortian/PhotoCleanBG/issues",
+        safety_kicker: "内容安全与使用规范",
+        safety_title: "严格端侧安全防护与零滥用承诺",
+        safety_sub: "ShotErase 仅用于合法、健康的日常照片去杂（去除背景路人、锥桶、杂物与瑕疵）。所有内容安全检测 100% 在设备本地实时运行，绝不上传用户照片。",
+        sf1_t: "禁止用途（零容忍）",
+        sf1_p: "严禁用于生成或处理未经同意的私密/裸露影像（NCII）、衣物移除/性化编辑、涉未成年人不当内容、骚扰诽谤、暴力威胁或侵害他人肖像权/版权的内容。",
+        sf2_t: "四层端侧实时拦截",
+        sf2_p: "iOS 版内置导入前图像筛查（Apple SensitiveContentAnalysis + 端侧裸露检测）、生成前真人躯干局部涂抹防护、生成后结果隔离复检，以及文字叠加合规过滤。",
+        sf3_t: "单机隔离 · 无社交传播",
+        sf3_p: "应用不包含账号系统、公开动态、模板商城或用户间分享流，所有编辑成果仅保留在用户本机相册，不存在其他用户浏览或传播风险。",
+        sf4_t: "安全举报与 24–48 小时响应",
+        sf4_p: "用户可随时通过应用内编辑器或「设置 → 报告内容安全问题」提交报告（自动生成工单编号，零照片上传），也可直接联系开发者安全支持团队。",
+        safety_contact_body: "内容安全反馈与合规联系：发送邮件至 arbo_tian@me.com 或前往 GitHub Issues 提交工单。我们承诺在 24–48 小时内响应安全报告，并将验证后的绕过案例纳入下一版本端侧安全规则。",
         copy_sha: "复制校验码", copied_sha: "已复制",
         faq_title: "常见问题",
         q1: "照片会上传到云端吗？", a1: "不会。图像消除、画质提亮、裁切与文字排版全部在你的设备本地完成，不连接任何自建服务器。",
@@ -699,7 +736,7 @@
         _title: "ShotErase — Offline Photo Object Removal for iPhone & Mac",
         _desc: "ShotErase is a free 100% offline photo cleaner for iPhone and Mac. Brush over passersby or clutter, enhance, crop, add text, and save full-quality _Shot copies with no watermarks.",
         _og_desc: "100% offline photo cleanup with zero watermarks and safe _Shot copies. iPhone v1.0.0 is currently in App Store review.",
-        nav_showcase: "Showcase", nav_features: "Features", nav_how: "Workflow", nav_install: "Download", nav_trust: "Privacy Policy", nav_faq: "FAQ", nav_download: "Get App", footer_support: "Support",
+        nav_showcase: "Showcase", nav_features: "Features", nav_how: "Workflow", nav_install: "Download", nav_trust: "Privacy Policy", nav_safety: "Safety Policy", nav_faq: "FAQ", nav_download: "Get App", footer_support: "Support",
         hero_pill: "100% Offline · No Watermark · No Subscription",
         hero_ios_pill: "iPhone v1.0.0 · In App Store Review",
         hero_title: "Erase passersby & clutter,<br /><span class=\"text-blue\">keep original quality intact</span>",
@@ -723,7 +760,7 @@
         s4_t: "Enhance & Save _Shot", s4_p: "Optionally enhance, crop, or add text, then export a watermark-free _Shot copy.",
         install_kicker: "Download", install_title: "iPhone & macOS Availability",
         ios_status_badge: "In App Store Review", ios_box_title: "iPhone App (ShotErase)",
-        install_ios: "iOS v1.0.0 (Build 20261227) has been submitted to the Apple App Store and is currently under review (iOS 17+, supporting English, Traditional & Simplified Chinese, Japanese, and Korean). The App Store link will appear here once approved.",
+        install_ios: "iOS v1.0.0 (Build 20261229) has been submitted to the Apple App Store and is currently under review (iOS 17+, with on-device content safety safeguards, supporting English, Traditional & Simplified Chinese, Japanese, and Korean). The App Store link will appear here once approved.",
         mac_status_badge: "Notarized Release", mac_box_title: "macOS App v2.0.0 (ShotErase / PhotoCleanBG Universal)",
         install_lead: "macOS v2.0.0 features the new Darkroom UI, instant SQLite indexing for large photo folders, and runs natively on Apple Silicon & Intel (macOS 14+).",
         install_1: "Download PhotoCleanBG-2.0.0-Universal.dmg.",
@@ -736,6 +773,18 @@
         t4_t: "Optional Tip Jar", t4_p: "Optional coffee tips on iOS use Apple In-App Purchase. No payment data is received or stored.",
         privacy_detail: "Details: ShotErase stores only local workspace thumbnails, temporary unsaved draft caches, and local preference counters (haptics, language, saved photo count) on your device, all removed if you uninstall the app. For questions or support, reach out via GitHub Issues.",
         privacy_contact: "Support & Contact: github.com/arbortian/PhotoCleanBG/issues",
+        safety_kicker: "Acceptable Use & Safety Policy",
+        safety_title: "On-Device Content Safety & Zero-Abuse Commitment",
+        safety_sub: "ShotErase is built strictly for benign everyday photo cleanup (removing background passersby, cones, wires, and clutter). All safety checks run 100% locally on device—no user photos are ever uploaded.",
+        sf1_t: "Prohibited Uses (Zero Tolerance)",
+        sf1_p: "Strictly prohibited: non-consensual intimate imagery (NCII), nudification or sexualized edits of real people, CSAM/minor safety violations, harassment or hate speech, violent threats, or IP/portrait-rights infringement.",
+        sf2_t: "Four-Layer On-Device Filtering",
+        sf2_p: "ShotErase iOS enforces pre-import image screening (Apple SensitiveContentAnalysis + torso exposure detection), pre-generation foreground-person partial-body mask blocking, post-generation output quarantine checks, and text overlay policy filtering.",
+        sf3_t: "Single-User Local Isolation",
+        sf3_p: "The app has no user accounts, public feeds, remote template catalogs, or user-to-user sharing. All edits and _Shot copies remain strictly in the user's local Photos library.",
+        sf4_t: "In-App Reporting & 24–48h SLA",
+        sf4_p: "Users can submit safety reports directly inside the editor or via Settings → Report Safety Issue (generating a local reference ID with zero photo upload), or contact our safety team directly.",
+        safety_contact_body: "Safety & Compliance Contact: Email arbo_tian@me.com or open a ticket on GitHub Issues. We review all safety reports within 24–48 hours and incorporate validated bypass findings into upcoming on-device safeguard updates.",
         copy_sha: "Copy SHA-256", copied_sha: "Copied",
         faq_title: "Frequently asked questions",
         q1: "Are photos uploaded to any server?", a1: "No. Object removal, brightening, cropping, and text editing all run locally on your device.",
